@@ -117,6 +117,7 @@ int main(int argc, char* argv[]) {
     RunMode mode = RunMode::BATCH;
     std::string mode_str = "lote";
     int num_threads = DEFAULT_THREADS;
+    bool benchmark_mode = false;
     std::vector<std::string> log_files;
 
     // 1. Parsear argumentos CLI
@@ -139,6 +140,8 @@ int main(int argc, char* argv[]) {
                           << MIN_THREADS << " y " << MAX_THREADS << ".\n";
                 return 1;
             }
+        } else if (arg == "--benchmark") {
+            benchmark_mode = true;
         } else if (arg == "-h" || arg == "--help") {
             print_usage(argv[0]);
             return 0;
@@ -155,6 +158,26 @@ int main(int argc, char* argv[]) {
         std::cerr << "Error: debe especificar al menos un archivo de log.\n";
         print_usage(argv[0]);
         return 1;
+    }
+
+    if (benchmark_mode) {
+        WorkerConfig bcfg;
+        bcfg.filepath = log_files[0];
+        bcfg.mode = RunMode::BATCH;
+        bcfg.num_parsers = num_threads;
+        WorkerMetrics mmap_res{}, read_res{};
+        if (run_worker(bcfg, &mmap_res, nullptr) != 0) return 1;
+        if (run_batch_read_benchmark(log_files[0], num_threads, read_res) != 0) return 1;
+
+        std::cout << "=== RESULTADOS BENCHMARK (" << log_files[0] << ", hilos=" << num_threads << ") ===\n";
+        std::cout << "METODO | REQS | TIEMPO_S | REQ_SEG | MINOR_FAULTS | MAJOR_FAULTS | VMRSS_KB\n";
+        std::cout << "mmap   | " << mmap_res.total_requests << " | " << mmap_res.elapsed_seconds << " | "
+                  << mmap_res.requests_per_sec << " | " << mmap_res.minor_faults << " | "
+                  << mmap_res.major_faults << " | " << mmap_res.vm_rss_kb << "\n";
+        std::cout << "read   | " << read_res.total_requests << " | " << read_res.elapsed_seconds << " | "
+                  << read_res.requests_per_sec << " | " << read_res.minor_faults << " | "
+                  << read_res.major_faults << " | " << read_res.vm_rss_kb << "\n";
+        return 0;
     }
 
     int num_workers = static_cast<int>(log_files.size());

@@ -338,8 +338,8 @@ void run_ncurses_ui(SharedRegion* shm,
             mvprintw(row++, 2, "HTTP 2xx: %-8lu | HTTP 3xx: %-8lu | HTTP 4xx: %-8lu | HTTP 5xx: %-8lu | Bytes: %lu",
                      cur.status_2xx, cur.status_3xx, cur.status_4xx, cur.status_5xx, cur.total_bytes);
             row++;
-            mvprintw(row++, 2, "TOP IPs (Top 5)                      | TOP URLs SOLICITADAS (Top 5)         | TOP URLs LENTAS (Prom. s)");
-            for (int k = 0; k < 5 && row < max_y - 3; ++k) {
+            mvprintw(row++, 2, "TOP IPs (Top 10)                     | TOP URLs SOLICITADAS (Top 10)         | TOP URLs LENTAS (Prom. s)");
+            for (size_t k = 0; k < TOP_N && row < max_y - 2; ++k) {
                 mvprintw(row++, 2, "%-20s (%-7lu)     | %-24s (%-7lu) | %-20s (%.3fs)",
                          cur.top_ips[k].count > 0 ? cur.top_ips[k].ip : "-", cur.top_ips[k].count,
                          cur.top_urls[k].count > 0 ? cur.top_urls[k].url : "-", cur.top_urls[k].count,
