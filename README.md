@@ -6,7 +6,7 @@ Motor ETL concurrente desarrollado en **C++17** sobre la **API POSIX de Linux** 
 ## Integrantes del Grupo
 * **David Santiago Rojas Bustamante** — `feat/parser-loggen` (`Makefile`, `common.h`, `loggen`, `parser`)
 * **Yeferson Farjando Guzmán** — `feat/threads` (`BoundedBuffer`, pool de hilos, publicador, píldora venenosa)
-* **[Nombre Integrante 3]** — `feat/ipc-proc` (Coordinador `main.cpp`, `fork`, `shm_open`, semáforos, `pipe`, `sigaction`)
+* **Juan Carlos Sanchez Jimenez** — `feat/ipc-proc` (Coordinador `main.cpp`, `fork`, `shm_open`, semáforos, `pipe`, `sigaction`)
 * **[Nombre Integrante 4]** — `feat/io-ui` (Vigilancia `inotify` con rotación por inodo, comparativa `read()`, interfaz `ncurses`, CSV)
 
 ## Requisitos y Compilación
