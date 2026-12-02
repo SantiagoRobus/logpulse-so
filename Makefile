@@ -1,7 +1,7 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -Iinclude
 LDFLAGS = -pthread -lncurses -lrt
-SRCS_PULSE = src/main.cpp src/parser.cpp src/bounded_buffer.cpp src/worker.cpp src/ui.cpp
+SRCS_PULSE = src/main.cpp src/parser.cpp src/bounded_buffer.cpp src/worker.cpp src/ui.cpp src/shared_region.cpp
 OBJS_PULSE = $(SRCS_PULSE:.cpp=.o)
 SRC_GEN = src/loggen.cpp
 TARGET_PULSE = logpulse
